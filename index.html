@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f8fafc">
-  <meta name="description" content="潘子逸的个人学术主页。华南理工大学未来技术学院数据科学与大数据技术专业2024级本科生，关注具身智能、VLA持续学习、大模型高效推理与低比特量化。">
+  <meta name="description" content="潘子逸的个人学术主页。华南理工大学未来技术学院数据科学与大数据技术专业2024级本科生，关注具身智能、VLA持续学习、大模型高效推理、投机解码与低比特量化。">
   <meta name="author" content="潘子逸 / Ziyi Pan">
   <meta property="og:type" content="website">
   <meta property="og:title" content="潘子逸 | 个人学术主页">
-  <meta property="og:description" content="华南理工大学2024级本科生，研究方向包括具身智能、VLA持续学习与大模型高效推理。">
+  <meta property="og:description" content="华南理工大学2024级本科生，研究方向包括具身智能、VLA持续学习与大模型高效推理，近期研究自适应投机解码。">
   <meta property="og:url" content="https://pytenter.github.io/">
   <meta property="og:image" content="https://pytenter.github.io/static/assets/portrait.webp?v=20261109-avatar">
   <meta property="og:image:alt" content="潘子逸的插画头像">
   <link rel="canonical" href="https://pytenter.github.io/">
   <link rel="icon" type="image/svg+xml" href="static/assets/favicon.svg">
-  <link rel="stylesheet" href="static/css/main.css?v=20261109-gallery-order">
+  <link rel="stylesheet" href="static/css/main.css?v=20261229-draftlatch">
   <title>潘子逸 | 个人学术主页</title>
   <script src="static/js/main.js" defer></script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"潘子逸","alternateName":"Ziyi Pan","url":"https://pytenter.github.io/","image":"https://pytenter.github.io/static/assets/portrait.webp?v=20261109-avatar","affiliation":{"@type":"CollegeOrUniversity","name":"华南理工大学"},"sameAs":["https://github.com/pytenter"],"knowsAbout":["具身智能","VLA持续学习","大模型高效推理","低比特量化"]}
+    {"@context":"https://schema.org","@type":"Person","name":"潘子逸","alternateName":"Ziyi Pan","url":"https://pytenter.github.io/","image":"https://pytenter.github.io/static/assets/portrait.webp?v=20261109-avatar","affiliation":{"@type":"CollegeOrUniversity","name":"华南理工大学"},"sameAs":["https://github.com/pytenter"],"knowsAbout":["具身智能","VLA持续学习","大模型高效推理","自适应投机解码","低比特量化"]}
   </script>
 </head>
 <body id="home">
@@ -49,7 +49,7 @@
         <div class="profile-body">
           <section class="profile-group" aria-labelledby="profile-research-title">
             <h2 id="profile-research-title">研究方向</h2>
-            <div class="research-list"><span class="research-topic">具身智能</span><span class="research-topic">VLA 持续学习</span><span class="research-topic">大模型高效推理</span><span class="research-topic">低比特量化</span></div>
+            <div class="research-list"><span class="research-topic">具身智能</span><span class="research-topic">VLA 持续学习</span><span class="research-topic">大模型高效推理</span><span class="research-topic">自适应投机解码</span><span class="research-topic">低比特量化</span></div>
           </section>
           <div class="profile-links" aria-label="联系方式与代码主页">
             <a href="mailto:ftben@mail.scut.edu.cn">邮箱：ftben@mail.scut.edu.cn</a>
@@ -73,42 +73,54 @@
     <section class="academic-section papers-section" id="research" aria-labelledby="research-title">
       <header class="section-heading"><p class="section-index">01 / 科研经历</p><h2 class="section-title" id="research-title">论文与研究</h2></header>
 
-      <article class="paper-entry" id="learsq" aria-labelledby="learsq-title">
-        <div class="paper-meta"><span class="paper-status">稿件已完成</span><span class="author-badge">第一作者</span></div>
+      <article class="paper-entry" id="draftlatch" aria-labelledby="draftlatch-title">
+        <div class="paper-meta"><span class="paper-status">ICML 2027 准备投稿</span><span class="author-badge">第一作者</span></div>
         <div class="paper-layout">
           <figure class="paper-visual">
-            <a class="figure-button" href="static/assets/research/learsq-method.webp" data-figure data-caption="LeaRSQ 方法总览：通过状态与局部输出的联合重建学习旋转，再将冻结的旋转用于持续 INT8 循环状态推理。" aria-label="放大查看 LeaRSQ 方法图">
-              <img src="static/assets/research/learsq-method.webp" width="2168" height="1278" loading="lazy" decoding="async" alt="LeaRSQ 方法：联合重建循环状态与局部输出，学习并冻结 GDN Key 侧或 KDA Value 侧的旋转，在每个词元更新后将状态重新量化为 INT8。">
+            <a class="figure-button" href="https://raw.githubusercontent.com/pytenter/icml2027/550b4ca9730a8b72ed1d7b91b76a2086fc39b868/figures/fig3/DraftLatch.png" data-figure data-caption="在这一轮中，DAP 将建议的草稿长度从 4 调整到 5。生成第 4 个词元后，OLS 锁定长度 5，省去最后一次预测与同步。" aria-label="放大查看 DraftLatch 方法图">
+              <img src="https://raw.githubusercontent.com/pytenter/icml2027/550b4ca9730a8b72ed1d7b91b76a2086fc39b868/figures/fig3/DraftLatch.png" width="2048" height="869" loading="lazy" decoding="async" alt="DraftLatch 流程图。原生 MTP 生成草稿，DAP 根据置信度序列预测更长前缀的接受概率，OLS 决定下一步重新评估还是直接验证。">
               <span class="figure-hint" aria-hidden="true">查看方法原图 ↗</span>
             </a>
-            <figcaption>学习适配模型的状态表示，在循环更新中保持 INT8 状态存储。</figcaption>
+            <figcaption>DAP 将建议的草稿长度从 4 调整到 5。OLS 在第 4 步锁定长度，跳过第 5 步的预测与同步。</figcaption>
           </figure>
           <div class="paper-copy">
-            <h3 class="paper-title" id="learsq-title">LeaRSQ：面向线性注意力循环状态量化的可学习旋转</h3>
-            <p class="paper-original-title" lang="en">LeaRSQ: Learnable Rotations for Recurrent-State Quantization in Linear Attention Models</p>
+            <h3 class="paper-title" id="draftlatch-title">DraftLatch：面向 Gated DeltaNet 混合架构的自适应投机解码</h3>
+            <p class="paper-original-title" lang="en">DraftLatch: Efficiently Exploiting Deep Speculation in Gated DeltaNet Hybrids</p>
             <p class="paper-authors"><strong>潘子逸（Ziyi Pan）</strong><span class="author-note"> · 第一作者</span></p>
-            <p class="paper-summary">针对 GDN、KDA 等线性注意力模型在解码中反复读取和更新循环状态的问题，研究 INT8 量化误差的累积与传播。LeaRSQ 在冻结预训练模型参数的条件下，联合优化状态与局部输出重建，分别在 GDN 的 Key 侧和 KDA 的 Value 侧学习适配模型的旋转。</p>
-            <div class="paper-tags" aria-label="LeaRSQ 研究主题"><span>线性注意力</span><span>循环状态 INT8 量化</span><span>可学习旋转</span></div>
+            <p class="paper-summary">每轮投机解码要生成多少个词元再验证？DraftLatch 根据本轮已生成词元的置信度，动态预测目标模型能接受多长的草稿，并提前一步锁定停止位置。在四项基准上，Qwen3.5-9B 和 4B 的单请求解码吞吐量分别达到自回归解码的 <strong>2.61&nbsp;倍</strong> 和 <strong>2.60&nbsp;倍</strong>。</p>
+            <div class="paper-tags" aria-label="DraftLatch 研究主题"><span>自适应投机解码</span><span>原生 MTP</span><span>ReplaySSM</span></div>
           </div>
         </div>
         <details class="paper-details">
-          <summary>研究问题、算法创新与贡献</summary>
+          <summary>研究问题、算法创新与实验结果</summary>
           <div class="details-body">
-            <section class="research-detail-block" aria-labelledby="learsq-question">
-              <h4 id="learsq-question">研究问题</h4>
-              <p>GDN、KDA 等线性注意力模型通过固定大小的循环状态保存历史信息，但高精度状态仍需在每步解码中反复读取和更新，带来显存与访存开销。直接使用 INT8 会使量化误差随循环更新传播，固定 Hadamard 旋转又难以适配不同模型和层的状态分布。因此，研究重点是如何学习更适合量化的状态表示，同时兼顾状态重建与输出保真。</p>
+            <section class="research-detail-block" aria-labelledby="draftlatch-question">
+              <h4 id="draftlatch-question">研究问题</h4>
+              <p>即使在同一次请求中，目标模型每轮能连续接受的草稿长度也会变化。草稿太短会增加验证轮数，太长又会浪费计算。每生成一个词元就重新判断是否继续，还会增加预测和同步开销。哪些轮次值得延长草稿，哪些轮次可以提前确定停止位置？</p>
             </section>
-            <section class="research-detail-block" aria-labelledby="learsq-innovation">
-              <h4 id="learsq-innovation">算法创新</h4>
+            <section class="research-detail-block" aria-labelledby="draftlatch-method">
+              <h4 id="draftlatch-method">算法创新与系统实现</h4>
               <ul class="contribution-list">
-                <li><strong>结构适配的可学习正交旋转：</strong>冻结预训练模型参数，仅学习旋转；分别在 GDN 的 Key 侧和 KDA 的 Value 侧调整量化坐标。</li>
-                <li><strong>状态与局部输出联合重建：</strong>以高精度路径为参考，联合优化局部输出重建损失与循环状态重建损失，兼顾内部状态表示与当前输出的保真。</li>
-                <li><strong>跨循环步骤的旋转学习：</strong>使用 H64 截断反向传播，让训练目标考虑连续 64 个词元中量化误差的累积影响。</li>
+                <li><strong>动态接受预测（DAP）</strong> 根据本轮累积的置信度序列，估计不同长度的草稿前缀被完整接受的概率。每次获得新信息时，DAP 都会更新对同一前缀的预测，并结合生成成本选择预期净收益最高的长度。</li>
+                <li><strong>一步前瞻停止（OLS）</strong> 当 DAP 建议再生成至少两个词元时，先生成一个再评估。否则，生成一个词元后直接验证，省去最后一次预测与同步。</li>
+                <li><strong>跨模型复用</strong> 在 SGLang 中结合原生 MTP 草稿头与 ReplaySSM 状态恢复机制，支持最长 15 个词元的草稿。DAP 预测头共含 1,785 个可训练参数，在 9B 上训练后直接用于 4B。</li>
               </ul>
             </section>
-            <section class="research-detail-block" aria-labelledby="learsq-contribution">
-              <h4 id="learsq-contribution">贡献</h4>
-              <p>形成从模型适配的表示学习到实际推理路径的循环状态量化方案，覆盖 Qwen3.5-9B／GDN 与 Ling-3.0-tiny／KDA 两类结构。将学习后的旋转冻结并接入 SGLang，融合状态反量化、循环更新与再量化，使循环状态在每步解码后以 INT8 写回。</p>
+            <section class="research-detail-block" aria-labelledby="draftlatch-results">
+              <h4 id="draftlatch-results">实验结果</h4>
+              <p>在 RTX 4090 上采用单请求贪心解码，评测 MT-Bench、GSM8K、HumanEval 和 SPEED-Bench（8K、32K）。在两种模型和五种工作负载组成的 10 种设置下，DraftLatch 的解码吞吐量均高于其余七种方法。</p>
+              <table class="paper-comparison" aria-label="DraftLatch 在四项基准上的单请求解码吞吐量对比，按几何平均汇总">
+                <thead>
+                  <tr><th scope="col">解码吞吐量</th><th scope="col">Qwen3.5-9B</th><th scope="col">Qwen3.5-4B</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">相对自回归解码</th><td>2.61×</td><td>2.60×</td></tr>
+                  <tr><th scope="row">相对最佳固定深度</th><td>+9.33%</td><td>+8.90%</td></tr>
+                  <tr><th scope="row">相对 SVIP</th><td>+4.63%</td><td>+7.55%</td></tr>
+                </tbody>
+              </table>
+              <p class="paper-note">表中结果为四项基准的几何平均值。自回归解码与验证器使用相同的数值设置。最佳固定深度按模型和任务分别在开发集上从 1 至 15 中选取。</p>
+              <p><strong>输出一致性</strong> 在完整的 GSM8K 和 HumanEval 测试集上，两个模型共生成 2,966 条输出，均与数值对齐的自回归贪心解码逐词元一致。</p>
             </section>
           </div>
         </details>
@@ -240,7 +252,7 @@
       <header class="section-heading"><p class="section-index">04 / 技术实践</p><h2 class="section-title" id="skills-title">研究与工程实践</h2></header>
       <div class="section-content skill-grid">
         <div class="skill-group"><h3>模型适配与持续学习</h3><p>LoRA / CL-LoRA、任务参数 bank、原型回放、顺序任务评测与参数保护。</p></div>
-        <div class="skill-group"><h3>高效推理与量化</h3><p>循环状态与 KV Cache 低比特量化、可学习旋转、SGLang 推理集成与融合内核。</p></div>
+        <div class="skill-group"><h3>高效推理与量化</h3><p>自适应投机解码、ReplaySSM 状态恢复、KV Cache 低比特量化、SGLang 推理集成与融合内核。</p></div>
         <div class="skill-group"><h3>机器人数据与评估</h3><p>LIBERO、MuJoCo、Kinova Gen3，示范轨迹整理、状态与动作标签重建、模型微调与闭环评估。</p></div>
       </div>
     </section>
@@ -251,7 +263,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 潘子逸</span><span class="footer-note">更新于 2026 年 11 月 · 由 GitHub Pages 托管</span><a href="#home">返回顶部 ↑</a></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 潘子逸</span><span class="footer-note">更新于 2026 年 12 月 · 由 GitHub Pages 托管</span><a href="#home">返回顶部 ↑</a></div></footer>
 
   <dialog class="figure-dialog" id="figure-viewer" aria-labelledby="figure-caption">
     <button class="dialog-close" type="button" aria-label="关闭原图">关闭 <span aria-hidden="true">×</span></button>

@@ -238,6 +238,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .contribution-list li:last-child { margin-bottom: 0; }
 .detail-figure { max-width: 930px; margin: 1.9rem auto 0; }
 .detail-figure .figure-button { padding: 1rem; }
+.paper-comparison { width: 100%; margin: 1.15rem 0; border-collapse: collapse; border-block: 1.5px solid #9db4cd; font-size: clamp(13px, 2vw, 16px); line-height: 1.55; font-variant-numeric: tabular-nums; break-inside: avoid; }
+.paper-comparison th, .paper-comparison td { padding: .6em .3em; text-align: right; }
+.paper-comparison th:first-child { padding-left: 0; text-align: left; }
+.paper-comparison thead { border-bottom: 1px solid var(--line); color: var(--title); }
+.paper-comparison tbody th { font-weight: 400; }
+.paper-comparison td { color: var(--accent-dark); font-weight: 600; }
+.paper-comparison + .paper-note { margin: 0 0 1rem; }
 .metrics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0; padding: 1.3rem 0; border-block: 1px solid var(--line); }
 .metric { min-width: 0; }
 .metric + .metric { padding-left: 1.4rem; border-left: 1px solid var(--line); }
